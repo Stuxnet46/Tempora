@@ -293,6 +293,9 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-main);min-hei
 .btn-secondary{width:100%;padding:12px;background:none;border:1px solid var(--border);border-radius:var(--radius-btn);color:var(--text2);font-family:var(--font-main);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;margin-top:8px;}
 [data-theme="light"] .btn-secondary{border-radius:14px;}
 .btn-secondary:hover{border-color:var(--accent);color:var(--accent);}
+.btn-danger{width:100%;padding:12px;background:none;border:1px solid rgba(208,2,27,.4);border-radius:var(--radius-btn);color:var(--red);font-family:var(--font-main);font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;margin-top:8px;}
+[data-theme="light"] .btn-danger{border-radius:14px;}
+.btn-danger:hover{background:rgba(208,2,27,.08);}
 .btn-del-entry{background:none;border:none;color:var(--red);font-size:16px;cursor:pointer;padding:2px 6px;opacity:.7;transition:opacity .2s;}
 .btn-del-entry:hover{opacity:1;}
 .add-payment-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;background:var(--accent-dark);border:1px dashed var(--border2);border-radius:var(--radius-card);color:var(--accent);font-family:var(--font-display);font-size:13px;font-weight:700;cursor:pointer;transition:all .25s;margin-bottom:14px;letter-spacing:1px;}
@@ -568,6 +571,11 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-main);min-hei
       <button class="btn-primary" onclick="exportData()">⬇️ Export Data (JSON)</button>
       <button class="btn-secondary" onclick="document.getElementById('import-file-input').click()">⬆️ Import Data (JSON)</button>
       <input type="file" id="import-file-input" accept="application/json" style="display:none" onchange="importData(event)">
+    </div>
+    <div class="stitle">Zona Berbahaya</div>
+    <div class="card">
+      <div class="card-sub" style="margin-bottom:12px">Hapus semua data resto, order, dan cash. <strong style="color:var(--red)">Tindakan ini tidak bisa dibatalkan.</strong> Export dulu kalau belum yakin.</div>
+      <button class="btn-danger" onclick="resetSemuaData()">🗑 Reset Semua Data</button>
     </div>
   </div>
 
@@ -1123,6 +1131,18 @@ function importData(event){
   };
   reader.readAsText(file);
   event.target.value = '';
+}
+
+function resetSemuaData(){
+  if (!confirm('⚠️ Ini akan MENGHAPUS PERMANEN semua data resto, order, dan cash di app ini. Yakin lanjut?')) return;
+  if (!confirm('Konfirmasi sekali lagi: semua data akan hilang dan TIDAK BISA dikembalikan (kecuali kamu punya file backup). Lanjutkan reset?')) return;
+  restoran = [];
+  orders = [];
+  cashlog = [];
+  saveRestoran(); saveOrders(); saveCashlog();
+  clearInterval(timerInterval); timerInterval=null;
+  renderAll();
+  showToast('🗑 Semua data berhasil direset');
 }
 
 // ============================================================
