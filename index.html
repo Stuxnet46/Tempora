@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>TEMPORA</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   DARK THEME — Cyber Green
+   ============================================================ */
+[data-theme="dark"] {
+  --bg: #020d0a; --bg-card: #061410; --bg-panel: #0a1f1a;
+  --accent: #00ff88; --accent-dim: #00c866; --accent-dark: #004d2a;
+  --accent-glow: rgba(0,255,136,.15); --accent-glow2: rgba(0,255,136,.32);
+  --text: #e0fff2; --text2: #7ab89a; --text3: #3a6b52;
+  --red: #ff4466; --yellow: #ffcc00; --green-ok: #00ff88;
+  --border: rgba(0,255,136,.2); --border2: rgba(0,255,136,.5);
+  --shadow: 0 4px 24px rgba(0,0,0,.5);
+  --footer-bg: linear-gradient(90deg,#020d0a,#041a12,#020d0a);
+  --header-bg: rgba(2,13,10,.92);
+  --hero-bg: linear-gradient(135deg,#041a10,#081f14,#041a10);
+  --input-bg: #0a1f1a; --input-border: rgba(0,255,136,.3);
+  --num-bg: #0a1f1a; --num-active: #004d2a;
+  --font-main: 'Rajdhani', sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
+  --font-display: 'Orbitron', monospace;
+  --radius-card: 12px; --radius-btn: 10px;
+}
+/* ============================================================
+   LIGHT THEME — Grab Green (clean)
+   ============================================================ */
+[data-theme="light"] {
+  --bg: #f0f7f2; --bg-card: #ffffff; --bg-panel: #e8f5ee;
+  --accent: #00a651; --accent-dim: #008c44; --accent-dark: #d4eddf;
+  --accent-glow: rgba(0,166,81,.1); --accent-glow2: rgba(0,166,81,.2);
+  --text: #0d2b1a; --text2: #2d6b46; --text3: #7ab89a;
+  --red: #d0021b; --yellow: #f5a623; --green-ok: #00a651;
+  --border: rgba(0,166,81,.18); --border2: rgba(0,166,81,.4);
+  --shadow: 0 2px 12px rgba(0,100,50,.1);
+  --footer-bg: #00a651;
+  --header-bg: rgba(255,255,255,.95);
+  --hero-bg: linear-gradient(135deg,#d4eddf,#edf8f2,#d4eddf);
+  --input-bg: #f5fbf7; --input-border: rgba(0,166,81,.3);
+  --num-bg: #ffffff; --num-active: #d4eddf;
+  --font-main: 'Inter', sans-serif;
+  --font-mono: 'Inter', sans-serif;
+  --font-display: 'Inter', sans-serif;
+  --radius-card: 16px; --radius-btn: 14px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+body{background:var(--bg);color:var(--text);font-family:var(--font-main);min-height:100vh;overflow-x:hidden;transition:background .3s,color .3s;}
+[data-theme="dark"] body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.06) 2px,rgba(0,0,0,.06) 4px);pointer-events:none;z-index:9998;}
+[data-theme="dark"] body::after{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,255,136,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,136,.025) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0;}
+.app-wrapper{position:relative;z-index:1;max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:40px;}
+
+.footer-marquee{position:fixed;bottom:0;left:0;right:0;height:28px;background:var(--footer-bg);border-top:1px solid var(--border);display:flex;align-items:center;overflow:hidden;z-index:10000;}
+[data-theme="light"] .footer-marquee{border-top:none;}
+.marquee-track{display:flex;white-space:nowrap;animation:marquee 22s linear infinite;}
+.marquee-track span{font-family:var(--font-mono);font-size:10px;color:var(--accent-dim);letter-spacing:1px;padding-right:80px;}
+[data-theme="light"] .marquee-track span{color:rgba(255,255,255,.85);}
+.marquee-track span em{color:var(--accent);font-style:normal;}
+[data-theme="light"] .marquee-track span em{color:#fff;font-weight:700;}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+.theme-btn{display:flex;align-items:center;gap:6px;background:var(--bg-panel);border:1px solid var(--border2);border-radius:20px;padding:4px 10px 4px 6px;cursor:pointer;transition:all .3s;flex-shrink:0;}
+[data-theme="light"] .theme-btn{background:#f0f7f2;box-shadow:0 1px 4px rgba(0,0,0,.08);}
+.theme-btn-icon{font-size:14px;line-height:1;}
+.theme-btn-label{font-family:var(--font-mono);font-size:9px;color:var(--accent);letter-spacing:1px;font-weight:700;}
+[data-theme="light"] .theme-btn-label{font-family:'Inter',sans-serif;font-size:10px;font-weight:600;letter-spacing:.5px;}
+
+.screen{display:none;} .screen.active{display:block;}
+#screen-pin{min-height:100vh;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px 20px 50px;}
+#screen-pin.active{display:flex;}
+
+.pin-card{width:100%;max-width:360px;background:var(--bg-card);border:1px solid var(--border);border-radius:20px;padding:28px 24px;box-shadow:var(--shadow);position:relative;overflow:hidden;}
+[data-theme="dark"] .pin-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);animation:scan-h 3s ease-in-out infinite;}
+@keyframes scan-h{0%,100%{opacity:.3}50%{opacity:1}}
+.pin-topbar{display:flex;justify-content:flex-end;margin-bottom:20px;}
+.pin-logo-wrap{text-align:center;margin-bottom:24px;}
+.pin-logo-box{width:72px;height:72px;border-radius:18px;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;margin-bottom:12px;}
+[data-theme="dark"] .pin-logo-box{border:2px solid var(--accent);font-family:'Orbitron',monospace;color:var(--accent);text-shadow:0 0 16px var(--accent);box-shadow:0 0 28px var(--accent-glow2),inset 0 0 18px var(--accent-glow);animation:pulse-logo 2s ease-in-out infinite;background:transparent;}
+[data-theme="light"] .pin-logo-box{background:#00a651;font-family:'Inter',sans-serif;color:#fff;box-shadow:0 4px 16px rgba(0,166,81,.35);}
+@keyframes pulse-logo{0%,100%{box-shadow:0 0 20px var(--accent-glow2),inset 0 0 15px var(--accent-glow)}50%{box-shadow:0 0 40px var(--accent-glow2),inset 0 0 25px var(--accent-glow)}}
+.pin-badge{display:inline-block;border:1px solid var(--border2);border-radius:20px;padding:3px 14px;font-family:var(--font-mono);font-size:9px;color:var(--accent-dim);letter-spacing:2px;margin-bottom:10px;}
+[data-theme="light"] .pin-badge{font-family:'Inter',sans-serif;font-size:10px;font-weight:600;letter-spacing:1px;background:var(--accent-dark);color:var(--accent);border-color:var(--border2);}
+.pin-title{font-family:var(--font-display);font-size:22px;font-weight:900;color:var(--text);letter-spacing:2px;}
+[data-theme="light"] .pin-title{letter-spacing:0;font-size:26px;}
+.pin-sub{font-size:13px;color:var(--text2);margin-top:6px;line-height:1.5;}
+.pin-sub strong{color:var(--accent);font-family:var(--font-mono);}
+[data-theme="light"] .pin-sub strong{font-family:'Inter',sans-serif;font-weight:700;}
+.pin-tabs{display:flex;border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:20px;}
+.pin-tab{flex:1;padding:10px;background:none;border:none;color:var(--text3);font-family:var(--font-display);font-size:10px;font-weight:700;letter-spacing:1px;cursor:pointer;transition:all .25s;}
+[data-theme="light"] .pin-tab{font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.5px;}
+.pin-tab.active{background:var(--accent-dark);color:var(--accent);font-weight:800;}
+[data-theme="light"] .pin-tab.active{background:var(--accent);color:#fff;}
+.pin-dots{display:flex;justify-content:center;gap:14px;margin:18px 0 14px;}
+.pin-dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--border2);background:transparent;transition:all .2s;}
+[data-theme="light"] .pin-dot{border-color:var(--accent-dim);width:18px;height:18px;}
+.pin-dot.filled{background:var(--accent);border-color:var(--accent);box-shadow:0 0 8px var(--accent);}
+[data-theme="light"] .pin-dot.filled{box-shadow:none;}
+.pin-dot.error{background:var(--red);border-color:var(--red);animation:shake .4s;}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.pin-msg{text-align:center;font-family:var(--font-mono);font-size:11px;color:var(--text2);margin-bottom:16px;min-height:16px;}
+[data-theme="light"] .pin-msg{font-family:'Inter',sans-serif;font-size:12px;}
+.pin-msg.error{color:var(--red);} .pin-msg.ok{color:var(--green-ok);}
+.numpad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.nk{background:var(--num-bg);border:1px solid var(--border);border-radius:var(--radius-btn);padding:16px 8px;font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--text);cursor:pointer;transition:all .15s;text-align:center;}
+[data-theme="light"] .nk{font-family:'Inter',sans-serif;font-size:22px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.07);border-color:transparent;}
+.nk:active{background:var(--num-active);color:var(--accent);border-color:var(--accent);transform:scale(.95);}
+[data-theme="light"] .nk:active{box-shadow:0 0 0 2px var(--accent);}
+.nk.del{font-family:var(--font-main);font-size:13px;font-weight:700;color:var(--red);border-color:rgba(208,2,27,.25);}
+[data-theme="light"] .nk.del{font-family:'Inter',sans-serif;font-size:13px;}
+.nk.empty{visibility:hidden;}
+
+.app-header{padding:11px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:var(--header-bg);position:sticky;top:0;z-index:100;backdrop-filter:blur(12px);gap:8px;}
+[data-theme="light"] .app-header{box-shadow:0 1px 8px rgba(0,0,0,.08);}
+.header-logo{display:flex;align-items:center;gap:8px;}
+.logo-box{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;flex-shrink:0;}
+[data-theme="dark"] .logo-box{border:2px solid var(--accent);font-family:'Orbitron',monospace;color:var(--accent);text-shadow:0 0 8px var(--accent);box-shadow:0 0 10px var(--accent-glow),inset 0 0 8px var(--accent-glow);background:transparent;}
+[data-theme="light"] .logo-box{background:#00a651;color:#fff;font-family:'Inter',sans-serif;}
+.logo-text{font-family:var(--font-display);font-size:13px;font-weight:800;color:var(--accent);letter-spacing:2px;}
+[data-theme="light"] .logo-text{letter-spacing:.5px;font-size:14px;}
+.logo-sub{font-family:var(--font-mono);font-size:8px;color:var(--text2);letter-spacing:1px;text-transform:uppercase;}
+[data-theme="light"] .logo-sub{font-family:'Inter',sans-serif;font-size:9px;letter-spacing:.3px;}
+.header-right{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.header-user-name{font-family:var(--font-display);font-size:9px;color:var(--accent);letter-spacing:1px;text-align:right;}
+[data-theme="light"] .header-user-name{font-family:'Inter',sans-serif;font-size:10px;font-weight:700;letter-spacing:0;}
+.header-user-id{font-family:var(--font-mono);font-size:8px;color:var(--text3);text-align:right;}
+[data-theme="light"] .header-user-id{font-family:'Inter',sans-serif;}
+.btn-logout{display:block;margin-top:2px;background:none;border:1px solid rgba(208,2,27,.35);color:var(--red);font-family:var(--font-mono);font-size:8px;padding:2px 7px;border-radius:5px;cursor:pointer;transition:all .2s;}
+[data-theme="light"] .btn-logout{font-family:'Inter',sans-serif;font-size:9px;border-radius:8px;}
+.btn-logout:hover{background:rgba(208,2,27,.08);}
+
+.nav-tabs{display:flex;background:var(--bg-card);border-bottom:1px solid var(--border);position:sticky;top:55px;z-index:99;}
+[data-theme="light"] .nav-tabs{box-shadow:0 1px 4px rgba(0,0,0,.06);}
+.nav-tab{flex:1;padding:11px 2px;background:none;border:none;border-bottom:2px solid transparent;color:var(--text3);font-family:var(--font-main);font-size:10px;font-weight:700;letter-spacing:.3px;cursor:pointer;transition:all .2s;text-transform:uppercase;}
+.nav-tab.active{color:var(--accent);border-bottom-color:var(--accent);}
+[data-theme="dark"] .nav-tab.active{text-shadow:0 0 6px var(--accent);}
+
+.page{display:none;padding:14px;} .page.active{display:block;}
+.card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-card);padding:14px;margin-bottom:10px;position:relative;overflow:hidden;box-shadow:var(--shadow);}
+[data-theme="dark"] .card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.35;}
+[data-theme="light"] .card{border-color:rgba(0,166,81,.1);}
+.card-label{font-family:var(--font-mono);font-size:10px;color:var(--text3);letter-spacing:2px;text-transform:uppercase;margin-bottom:4px;}
+[data-theme="light"] .card-label{font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:.5px;color:var(--text2);}
+.big-val{font-family:var(--font-display);font-size:22px;font-weight:800;color:var(--accent);}
+[data-theme="light"] .big-val{font-family:'Inter',sans-serif;}
+.big-val.red{color:var(--red);} .big-val.yellow{color:var(--yellow);}
+.card-sub{font-size:11px;color:var(--text2);margin-top:3px;}
+
+.hero-card{background:var(--hero-bg);border:1px solid var(--border2);border-radius:16px;padding:18px;margin-bottom:12px;box-shadow:0 0 20px var(--accent-glow);}
+[data-theme="light"] .hero-card{box-shadow:0 4px 16px rgba(0,166,81,.12);}
+.hero-label{font-family:var(--font-mono);font-size:9px;color:var(--accent-dim);letter-spacing:3px;text-transform:uppercase;margin-bottom:5px;}
+[data-theme="light"] .hero-label{font-family:'Inter',sans-serif;font-size:10px;font-weight:600;letter-spacing:.5px;color:var(--accent);}
+.hero-name{font-family:var(--font-display);font-size:15px;font-weight:800;color:var(--text);letter-spacing:1px;margin-bottom:2px;}
+[data-theme="light"] .hero-name{font-family:'Inter',sans-serif;letter-spacing:0;font-size:16px;}
+.hero-id{font-family:var(--font-mono);font-size:10px;color:var(--text2);margin-bottom:12px;}
+[data-theme="light"] .hero-id{font-family:'Inter',sans-serif;}
+.hero-chip{display:inline-block;background:var(--accent-glow);border:1px solid var(--border2);border-radius:6px;padding:3px 10px;font-family:var(--font-mono);font-size:10px;color:var(--accent);letter-spacing:1px;margin-bottom:12px;}
+[data-theme="light"] .hero-chip{font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:0;background:var(--accent-dark);border-color:var(--border2);}
+.hero-amount{font-family:var(--font-display);font-size:24px;font-weight:900;color:var(--accent);line-height:1;margin-bottom:2px;}
+[data-theme="light"] .hero-amount{font-family:'Inter',sans-serif;}
+.hero-amount-sub{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
+.grid-2 .card{margin-bottom:0;}
+.sm-val{font-family:var(--font-display);font-size:13px;font-weight:700;color:var(--accent);margin-top:4px;}
+[data-theme="light"] .sm-val{font-family:'Inter',sans-serif;}
+.sm-val.red{color:var(--red);} .sm-val.yellow{color:var(--yellow);}
+
+.prog-wrap{margin:10px 0 4px;}
+.prog-label{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10px;color:var(--text2);margin-bottom:5px;}
+[data-theme="light"] .prog-label{font-family:'Inter',sans-serif;font-size:11px;font-weight:500;}
+.prog-bar{height:7px;background:var(--bg-panel);border-radius:4px;overflow:hidden;border:1px solid var(--border);}
+[data-theme="light"] .prog-bar{border:none;background:#e8f5ee;}
+.prog-fill{height:100%;border-radius:4px;transition:width 1s ease;}
+.prog-fill.g{background:linear-gradient(90deg,var(--accent-dark),var(--accent));}
+[data-theme="dark"] .prog-fill.g{box-shadow:0 0 6px var(--accent);}
+.prog-fill.y{background:linear-gradient(90deg,#664400,var(--yellow));}
+.prog-fill.r{background:linear-gradient(90deg,#660022,var(--red));}
+[data-theme="light"] .prog-fill.g{background:var(--accent);}
+[data-theme="light"] .prog-fill.y{background:var(--yellow);}
+[data-theme="light"] .prog-fill.r{background:var(--red);}
+
+.stitle{font-family:var(--font-mono);font-size:10px;color:var(--text3);letter-spacing:3px;text-transform:uppercase;margin:14px 0 8px;display:flex;align-items:center;gap:8px;}
+[data-theme="light"] .stitle{font-family:'Inter',sans-serif;font-size:11px;font-weight:700;letter-spacing:.5px;color:var(--text2);}
+.stitle::after{content:'';flex:1;height:1px;background:var(--border);}
+
+.row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);}
+.row:last-child{border-bottom:none;}
+.rl{font-size:13px;color:var(--text2);font-weight:600;}
+[data-theme="light"] .rl{font-weight:500;font-size:13px;}
+.rv{font-family:var(--font-mono);font-size:12px;color:var(--text);}
+[data-theme="light"] .rv{font-family:'Inter',sans-serif;font-weight:600;}
+.rv.g{color:var(--green-ok);} .rv.r{color:var(--red);} .rv.y{color:var(--yellow);} .rv.m{color:var(--text3);}
+
+.badge{display:inline-block;padding:2px 8px;border-radius:5px;font-family:var(--font-mono);font-size:9px;letter-spacing:1px;text-transform:uppercase;font-weight:700;}
+[data-theme="light"] .badge{font-family:'Inter',sans-serif;font-size:10px;letter-spacing:.3px;border-radius:8px;}
+.badge.ok{background:rgba(0,166,81,.12);color:var(--green-ok);border:1px solid rgba(0,166,81,.3);}
+.badge.partial{background:rgba(245,166,35,.1);color:var(--yellow);border:1px solid rgba(245,166,35,.3);}
+.badge.none{background:rgba(208,2,27,.1);color:var(--red);border:1px solid rgba(208,2,27,.3);}
+.badge.pend{background:rgba(120,120,120,.1);color:#888;border:1px solid rgba(120,120,120,.3);}
+
+.total-row{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:var(--accent-glow);border:1px solid var(--border2);border-radius:10px;margin-top:8px;}
+[data-theme="light"] .total-row{background:var(--accent-dark);}
+.total-row.danger{background:rgba(208,2,27,.06);border-color:rgba(208,2,27,.4);}
+.tl-label{font-family:var(--font-display);font-size:10px;font-weight:700;color:var(--text2);letter-spacing:1px;}
+[data-theme="light"] .tl-label{font-family:'Inter',sans-serif;font-size:11px;letter-spacing:0;font-weight:600;}
+.tl-label.r{color:var(--red);}
+.tl-val{font-family:var(--font-display);font-size:16px;font-weight:900;color:var(--accent);}
+[data-theme="light"] .tl-val{font-family:'Inter',sans-serif;}
+.tl-val.r{color:var(--red);}
+
+.alert{border-radius:10px;padding:11px 13px;margin-bottom:10px;border-left:3px solid;display:flex;gap:9px;align-items:flex-start;}
+.alert.warn{background:rgba(245,166,35,.07);border-color:var(--yellow);}
+.alert.danger{background:rgba(208,2,27,.06);border-color:var(--red);}
+.alert.info{background:var(--accent-glow);border-color:var(--accent);}
+[data-theme="light"] .alert.info{background:#e8f5ee;}
+.ai{font-size:15px;line-height:1;flex-shrink:0;}
+.at{font-size:12px;color:var(--text2);line-height:1.55;}
+[data-theme="light"] .at{font-size:13px;}
+.at strong{color:var(--text);display:block;margin-bottom:2px;font-size:13px;}
+.divider{height:1px;background:var(--border);margin:10px 0;}
+
+/* TIMER / STOPWATCH */
+.timer-box{text-align:center;padding:18px 0 10px;}
+.timer-lbl{font-family:var(--font-mono);font-size:10px;color:var(--text3);letter-spacing:3px;text-transform:uppercase;margin-bottom:6px;}
+[data-theme="light"] .timer-lbl{font-family:'Inter',sans-serif;font-weight:600;letter-spacing:1px;}
+.timer-val{font-family:var(--font-display);font-size:40px;font-weight:900;color:var(--accent);letter-spacing:2px;}
+[data-theme="dark"] .timer-val{text-shadow:0 0 18px var(--accent-glow2);}
+[data-theme="light"] .timer-val{font-family:'Inter',sans-serif;}
+
+/* STEP BUTTONS */
+.step-btn{width:100%;padding:15px;background:var(--accent);border:none;border-radius:var(--radius-btn);color:#000;font-family:var(--font-display);font-size:14px;font-weight:800;cursor:pointer;letter-spacing:1px;transition:all .2s;margin-top:10px;}
+[data-theme="light"] .step-btn{font-family:'Inter',sans-serif;letter-spacing:.3px;color:#fff;border-radius:14px;font-size:15px;}
+.step-btn:hover{opacity:.9;}
+.step-btn.done{background:var(--bg-panel);color:var(--text3);cursor:default;}
+.step-list{display:flex;justify-content:space-between;margin:10px 0 4px;}
+.step-dot-wrap{flex:1;text-align:center;position:relative;}
+.step-dot{width:22px;height:22px;border-radius:50%;background:var(--bg-panel);border:2px solid var(--border2);display:inline-flex;align-items:center;justify-content:center;font-size:11px;color:var(--text3);position:relative;z-index:2;}
+.step-dot.on{background:var(--accent);border-color:var(--accent);color:#000;}
+.step-line{position:absolute;top:11px;left:-50%;right:50%;height:2px;background:var(--border);z-index:1;}
+.step-line.on{background:var(--accent);}
+.step-cap{font-family:var(--font-mono);font-size:8px;color:var(--text3);margin-top:4px;text-transform:uppercase;letter-spacing:.5px;}
+[data-theme="light"] .step-cap{font-family:'Inter',sans-serif;}
+
+/* Formula box */
+.fbox{background:var(--bg-panel);border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin:8px 0;font-family:var(--font-mono);font-size:11px;color:var(--text2);line-height:1.9;}
+[data-theme="light"] .fbox{font-family:'Inter',sans-serif;font-size:12px;background:#f0f7f2;border-color:rgba(0,166,81,.15);}
+.fbox .eq{color:var(--accent);font-weight:700;}
+
+/* MODAL / FORM */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:5000;display:none;align-items:flex-end;justify-content:center;}
+[data-theme="light"] .modal-overlay{background:rgba(0,0,0,.35);}
+.modal-overlay.open{display:flex;}
+.modal-sheet{width:100%;max-width:480px;background:var(--bg-card);border-radius:20px 20px 0 0;padding:24px 20px 40px;border-top:1px solid var(--border);max-height:90vh;overflow-y:auto;}
+[data-theme="dark"] .modal-sheet::before{content:'';display:block;width:40px;height:4px;background:var(--accent-dark);border-radius:2px;margin:0 auto 20px;}
+[data-theme="light"] .modal-sheet::before{content:'';display:block;width:40px;height:4px;background:#ddd;border-radius:2px;margin:0 auto 20px;}
+.modal-title{font-family:var(--font-display);font-size:15px;font-weight:800;color:var(--text);margin-bottom:4px;letter-spacing:1px;}
+[data-theme="light"] .modal-title{font-family:'Inter',sans-serif;letter-spacing:0;font-size:18px;}
+.modal-sub{font-size:12px;color:var(--text2);margin-bottom:20px;}
+[data-theme="light"] .modal-sub{font-size:13px;}
+.form-group{margin-bottom:14px;}
+.form-label{font-family:var(--font-mono);font-size:10px;color:var(--text2);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;display:block;}
+[data-theme="light"] .form-label{font-family:'Inter',sans-serif;font-size:12px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--text);}
+.form-input, .form-select{width:100%;background:var(--input-bg);border:1px solid var(--input-border);border-radius:9px;padding:10px 12px;color:var(--text);font-family:var(--font-mono);font-size:13px;outline:none;transition:border-color .2s;}
+[data-theme="light"] .form-input,[data-theme="light"] .form-select{font-family:'Inter',sans-serif;font-size:14px;border-radius:12px;background:#f5fbf7;}
+.form-input:focus,.form-select:focus{border-color:var(--accent);}
+.form-select option{background:var(--bg-card);color:var(--text);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.toggle-row{display:flex;gap:8px;}
+.toggle-btn{flex:1;padding:10px;text-align:center;background:var(--input-bg);border:1px solid var(--input-border);border-radius:9px;color:var(--text2);font-family:var(--font-main);font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;}
+.toggle-btn.active{background:var(--accent-dark);color:var(--accent);border-color:var(--border2);}
+[data-theme="light"] .toggle-btn.active{background:var(--accent);color:#fff;}
+.geo-status{font-size:11px;color:var(--text3);margin-top:6px;font-family:var(--font-mono);}
+[data-theme="light"] .geo-status{font-family:'Inter',sans-serif;}
+.geo-status.ok{color:var(--green-ok);} .geo-status.err{color:var(--red);}
+.btn-mini{background:var(--accent-dark);border:1px solid var(--border2);border-radius:8px;padding:8px 10px;color:var(--accent);font-family:var(--font-mono);font-size:11px;cursor:pointer;margin-top:6px;transition:all .2s;}
+[data-theme="light"] .btn-mini{font-family:'Inter',sans-serif;font-weight:600;border-radius:10px;}
+.btn-mini:hover{background:var(--accent-glow2);}
+
+.calc-preview{background:var(--accent-glow);border:1px solid var(--border2);border-radius:9px;padding:12px 14px;margin:14px 0;}
+[data-theme="light"] .calc-preview{background:var(--accent-dark);}
+.calc-preview-label{font-family:var(--font-mono);font-size:9px;color:var(--text3);letter-spacing:2px;margin-bottom:6px;}
+[data-theme="light"] .calc-preview-label{font-family:'Inter',sans-serif;font-size:10px;font-weight:600;letter-spacing:.5px;}
+.calc-preview-val{font-family:var(--font-display);font-size:20px;font-weight:900;color:var(--accent);}
+[data-theme="light"] .calc-preview-val{font-family:'Inter',sans-serif;}
+
+.btn-primary{width:100%;padding:14px;background:var(--accent);border:none;border-radius:var(--radius-btn);color:#000;font-family:var(--font-display);font-size:14px;font-weight:800;cursor:pointer;letter-spacing:1px;transition:all .2s;margin-top:4px;}
+[data-theme="light"] .btn-primary{font-family:'Inter',sans-serif;letter-spacing:.5px;color:#fff;border-radius:14px;font-size:15px;}
+.btn-primary:hover{opacity:.9;}
+.btn-secondary{width:100%;padding:12px;background:none;border:1px solid var(--border);border-radius:var(--radius-btn);color:var(--text2);font-family:var(--font-main);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;margin-top:8px;}
+[data-theme="light"] .btn-secondary{border-radius:14px;}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent);}
+.btn-del-entry{background:none;border:none;color:var(--red);font-size:16px;cursor:pointer;padding:2px 6px;opacity:.7;transition:opacity .2s;}
+.btn-del-entry:hover{opacity:1;}
+.add-payment-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;background:var(--accent-dark);border:1px dashed var(--border2);border-radius:var(--radius-card);color:var(--accent);font-family:var(--font-display);font-size:13px;font-weight:700;cursor:pointer;transition:all .25s;margin-bottom:14px;letter-spacing:1px;}
+[data-theme="light"] .add-payment-btn{font-family:'Inter',sans-serif;letter-spacing:.3px;background:var(--accent-dark);border-color:var(--accent);}
+.add-payment-btn:hover{background:var(--accent-glow2);}
+.add-payment-btn .plus{font-size:20px;font-weight:400;}
+.empty-state{text-align:center;padding:34px 16px;color:var(--text3);}
+.empty-state .ei{font-size:32px;margin-bottom:8px;}
+.empty-state .et{font-size:13px;color:var(--text2);}
+
+.toast{position:fixed;bottom:50px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--accent);color:#000;font-family:var(--font-display);font-size:12px;font-weight:700;padding:10px 20px;border-radius:30px;z-index:9000;opacity:0;transition:all .3s;pointer-events:none;white-space:nowrap;}
+[data-theme="light"] .toast{font-family:'Inter',sans-serif;color:#fff;background:var(--accent);}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+
+<div class="footer-marquee">
+  <div class="marquee-track">
+    <span>✦ Selamat datang di <em>TEMPORA</em> — Tracker Waktu Tunggu &amp; Cash Order &nbsp;·&nbsp; © Gentara Anugrah &nbsp;·&nbsp; All Rights Reserved &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+    <span>✦ Selamat datang di <em>TEMPORA</em> — Tracker Waktu Tunggu &amp; Cash Order &nbsp;·&nbsp; © Gentara Anugrah &nbsp;·&nbsp; All Rights Reserved &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- MODAL: TAMBAH RESTO -->
+<div class="modal-overlay" id="modal-resto">
+  <div class="modal-sheet">
+    <div class="modal-title">+ TAMBAH RESTO</div>
+    <div class="modal-sub">Simpan resto agar bisa dipakai berulang saat buat order.</div>
+    <div class="form-group">
+      <label class="form-label">Nama Resto</label>
+      <input type="text" class="form-input" id="rf-nama" placeholder="mis. Warung Ayam Pak Budi">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Latitude</label>
+        <input type="text" class="form-input" id="rf-lat" placeholder="-6.2151">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Longitude</label>
+        <input type="text" class="form-input" id="rf-lng" placeholder="106.8452">
+      </div>
+    </div>
+    <button class="btn-mini" onclick="isiLokasiSaatIniResto()">📍 Gunakan Lokasi Saya Sekarang</button>
+    <div class="geo-status" id="rf-geo-status"></div>
+    <button class="btn-primary" style="margin-top:16px" onclick="submitResto()">SIMPAN RESTO</button>
+    <button class="btn-secondary" onclick="closeModal('modal-resto')">Batal</button>
+  </div>
+</div>
+
+<!-- MODAL: ORDER BARU -->
+<div class="modal-overlay" id="modal-order">
+  <div class="modal-sheet">
+    <div class="modal-title">+ ORDER BARU</div>
+    <div class="modal-sub">Isi detail order. Waktu tunggu dihitung otomatis lewat tombol di layar Order.</div>
+    <div class="form-group">
+      <label class="form-label">Resto</label>
+      <select class="form-select" id="of-resto"></select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Alamat Pelanggan</label>
+      <input type="text" class="form-input" id="of-alamat" placeholder="mis. Jl. Merdeka No.10, Jakarta">
+      <button class="btn-mini" onclick="cariKoordinatPelanggan()">🔍 Cari Koordinat dari Alamat</button>
+      <div class="geo-status" id="of-geo-status"></div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Metode Bayar</label>
+      <div class="toggle-row">
+        <div class="toggle-btn active" id="of-bayar-nontunai" onclick="pilihMetodeBayar('nontunai')">Non-Tunai</div>
+        <div class="toggle-btn" id="of-bayar-tunai" onclick="pilihMetodeBayar('tunai')">Tunai</div>
+      </div>
+    </div>
+    <div class="form-group" id="of-nominal-wrap" style="display:none">
+      <label class="form-label">Nominal Order (Rp)</label>
+      <input type="number" class="form-input" id="of-nominal" placeholder="25000">
+    </div>
+    <button class="btn-primary" onclick="submitOrder()">BUAT ORDER</button>
+    <button class="btn-secondary" onclick="closeModal('modal-order')">Batal</button>
+  </div>
+</div>
+
+<div class="app-wrapper">
+
+<!-- ===================== PIN SCREEN ===================== -->
+<div id="screen-pin" class="screen active">
+  <div class="pin-card">
+    <div class="pin-topbar">
+      <button class="theme-btn" onclick="toggleTheme()">
+        <span class="theme-btn-icon" id="theme-icon">🌙</span>
+        <span class="theme-btn-label" id="theme-label">DARK</span>
+      </button>
+    </div>
+    <div class="pin-tabs">
+      <button class="pin-tab active" id="tab-masuk" onclick="switchTab('masuk')">MASUK</button>
+      <button class="pin-tab" id="tab-setpin" onclick="switchTab('setpin')">SET PIN</button>
+    </div>
+    <div class="pin-logo-wrap">
+      <div class="pin-logo-box">TP</div>
+      <div class="pin-badge">WAIT-TIME TRACKER</div>
+      <div class="pin-title">TEMPORA</div>
+      <div class="pin-sub">Selamat Datang — Masukkan <strong>PIN 6 digit</strong><br>untuk mengakses sistem</div>
+    </div>
+    <div id="panel-masuk">
+      <div class="pin-dots" id="dots-login">
+        <div class="pin-dot" id="d0"></div><div class="pin-dot" id="d1"></div><div class="pin-dot" id="d2"></div>
+        <div class="pin-dot" id="d3"></div><div class="pin-dot" id="d4"></div><div class="pin-dot" id="d5"></div>
+      </div>
+      <div class="pin-msg" id="msg-login">Masukkan PIN Anda (default: 000000)</div>
+      <div class="numpad">
+        <button class="nk" onclick="pi('1')">1</button><button class="nk" onclick="pi('2')">2</button><button class="nk" onclick="pi('3')">3</button>
+        <button class="nk" onclick="pi('4')">4</button><button class="nk" onclick="pi('5')">5</button><button class="nk" onclick="pi('6')">6</button>
+        <button class="nk" onclick="pi('7')">7</button><button class="nk" onclick="pi('8')">8</button><button class="nk" onclick="pi('9')">9</button>
+        <button class="nk empty"></button><button class="nk" onclick="pi('0')">0</button><button class="nk del" onclick="pd()">⌫ Hapus</button>
+      </div>
+    </div>
+    <div id="panel-setpin" style="display:none">
+      <div id="sp1">
+        <div class="pin-sub" style="text-align:center;margin-bottom:10px">Masukkan PIN baru <strong>6 digit</strong></div>
+        <div class="pin-dots">
+          <div class="pin-dot" id="nd0"></div><div class="pin-dot" id="nd1"></div><div class="pin-dot" id="nd2"></div>
+          <div class="pin-dot" id="nd3"></div><div class="pin-dot" id="nd4"></div><div class="pin-dot" id="nd5"></div>
+        </div>
+        <div class="pin-msg" id="msg-new">PIN baru</div>
+        <div class="numpad">
+          <button class="nk" onclick="ni('1')">1</button><button class="nk" onclick="ni('2')">2</button><button class="nk" onclick="ni('3')">3</button>
+          <button class="nk" onclick="ni('4')">4</button><button class="nk" onclick="ni('5')">5</button><button class="nk" onclick="ni('6')">6</button>
+          <button class="nk" onclick="ni('7')">7</button><button class="nk" onclick="ni('8')">8</button><button class="nk" onclick="ni('9')">9</button>
+          <button class="nk empty"></button><button class="nk" onclick="ni('0')">0</button><button class="nk del" onclick="nd_()">⌫ Hapus</button>
+        </div>
+      </div>
+      <div id="sp2" style="display:none">
+        <div class="pin-sub" style="text-align:center;margin-bottom:10px">Konfirmasi PIN baru</div>
+        <div class="pin-dots">
+          <div class="pin-dot" id="cd0"></div><div class="pin-dot" id="cd1"></div><div class="pin-dot" id="cd2"></div>
+          <div class="pin-dot" id="cd3"></div><div class="pin-dot" id="cd4"></div><div class="pin-dot" id="cd5"></div>
+        </div>
+        <div class="pin-msg" id="msg-conf">Ulangi PIN</div>
+        <div class="numpad">
+          <button class="nk" onclick="ci('1')">1</button><button class="nk" onclick="ci('2')">2</button><button class="nk" onclick="ci('3')">3</button>
+          <button class="nk" onclick="ci('4')">4</button><button class="nk" onclick="ci('5')">5</button><button class="nk" onclick="ci('6')">6</button>
+          <button class="nk" onclick="ci('7')">7</button><button class="nk" onclick="ci('8')">8</button><button class="nk" onclick="ci('9')">9</button>
+          <button class="nk empty"></button><button class="nk" onclick="ci('0')">0</button><button class="nk del" onclick="cd_()">⌫ Hapus</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== APP SCREEN ===================== -->
+<div id="screen-app" class="screen">
+  <div class="app-header">
+    <div class="header-logo">
+      <div class="logo-box">TP</div>
+      <div><div class="logo-text">TEMPORA</div><div class="logo-sub">Wait-Time &amp; Cash Tracker</div></div>
+    </div>
+    <div class="header-right">
+      <button class="theme-btn" onclick="toggleTheme()">
+        <span class="theme-btn-icon" id="theme-icon-app">🌙</span>
+        <span class="theme-btn-label" id="theme-label-app">DARK</span>
+      </button>
+      <div>
+        <button class="btn-logout" onclick="logout()">KELUAR</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('dashboard',this)">Dashboard</button>
+    <button class="nav-tab" onclick="showPage('order',this)">Order</button>
+    <button class="nav-tab" onclick="showPage('resto',this)">Resto</button>
+    <button class="nav-tab" onclick="showPage('cash',this)">Cash</button>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="page-dashboard" class="page active">
+    <div class="hero-card">
+      <div class="hero-label">// RINGKASAN HARI INI</div>
+      <div class="hero-name" id="dash-tanggal">—</div>
+      <div class="hero-chip" id="dash-jumlah-order">0 Order</div>
+      <div style="display:flex;gap:20px;align-items:flex-end;flex-wrap:wrap">
+        <div><div class="hero-amount" id="dash-cash">Rp 0</div><div class="hero-amount-sub">Cash Diterima Hari Ini</div></div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-label">Rata² Waktu Tunggu</div>
+        <div class="big-val" id="dash-avg-tunggu">—</div>
+        <div class="card-sub">Semua resto</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Rata² Waktu Tempuh</div>
+        <div class="big-val" id="dash-avg-tempuh">—</div>
+        <div class="card-sub">Resto → Pelanggan</div>
+      </div>
+    </div>
+    <div class="stitle">Order Aktif</div>
+    <div id="dash-active-order"></div>
+    <div class="stitle">Top Resto (Paling Sering)</div>
+    <div id="dash-top-resto"></div>
+  </div>
+
+  <!-- ORDER -->
+  <div id="page-order" class="page">
+    <div id="order-active-area"></div>
+    <div class="stitle">Riwayat Order</div>
+    <div id="order-riwayat-list"></div>
+  </div>
+
+  <!-- RESTO -->
+  <div id="page-resto" class="page">
+    <button class="add-payment-btn" onclick="openModal('modal-resto')">
+      <span class="plus">＋</span> Tambah Resto Baru
+    </button>
+    <div class="stitle">Daftar Resto</div>
+    <div id="resto-list"></div>
+  </div>
+
+  <!-- CASH -->
+  <div id="page-cash" class="page">
+    <div class="hero-card">
+      <div class="hero-label">// CASH HARI INI</div>
+      <div class="hero-amount" id="cash-total-hari-ini">Rp 0</div>
+      <div class="hero-amount-sub" id="cash-jumlah-order-hari-ini">0 order tunai</div>
+    </div>
+    <div class="stitle">Order Tunai Hari Ini</div>
+    <div id="cash-list-hari-ini"></div>
+    <div class="stitle">Riwayat Harian</div>
+    <div id="cash-riwayat-harian"></div>
+  </div>
+
+</div><!-- end screen-app -->
+</div><!-- end app-wrapper -->
+
+<script>
+// ============================================================
+// STATE — loaded from localStorage
+// ============================================================
+let savedPin = localStorage.getItem('tp_pin') || '000000';
+let theme = localStorage.getItem('tp_theme') || 'dark';
+let restoran = JSON.parse(localStorage.getItem('tp_restoran') || '[]');
+let orders = JSON.parse(localStorage.getItem('tp_orders') || '[]');
+let cashlog = JSON.parse(localStorage.getItem('tp_cashlog') || '[]');
+
+function saveRestoran(){ localStorage.setItem('tp_restoran', JSON.stringify(restoran)); }
+function saveOrders(){ localStorage.setItem('tp_orders', JSON.stringify(orders)); }
+function saveCashlog(){ localStorage.setItem('tp_cashlog', JSON.stringify(cashlog)); }
+
+const EMA_ALPHA = 0.3;
+let geoAlamatResult = null; // {lat,lng} hasil geocode alamat pelanggan sementara
+let metodeBayarDipilih = 'nontunai';
+let timerInterval = null;
+
+// ============================================================
+// HELPERS
+// ============================================================
+const fmtRp = n => 'Rp ' + Math.round(n||0).toLocaleString('id-ID');
+function todayStr(){
+  const d = new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function fmtTanggalLabel(str){
+  const d = new Date(str+'T00:00:00');
+  return d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+}
+function fmtMenit(m){
+  if (m===null || m===undefined || isNaN(m)) return '—';
+  if (m < 1) return Math.round(m*60)+' dtk';
+  return m.toFixed(1)+' menit';
+}
+function fmtStopwatch(ms){
+  const totalSec = Math.floor(ms/1000);
+  const h = Math.floor(totalSec/3600);
+  const m = Math.floor((totalSec%3600)/60);
+  const s = totalSec%60;
+  const pad = n => String(n).padStart(2,'0');
+  return (h>0? pad(h)+':' : '') + pad(m)+':'+pad(s);
+}
+
+// ============================================================
+// CASHLOG — reset harian jam 00:00
+// ============================================================
+function getCashlogHariIni(){
+  const tgl = todayStr();
+  let entry = cashlog.find(c => c.tanggal === tgl);
+  if (!entry){
+    entry = {tanggal: tgl, total: 0, orderIds: []};
+    cashlog.push(entry);
+    saveCashlog();
+  }
+  return entry;
+}
+function tambahCashHariIni(nominal, orderId){
+  const entry = getCashlogHariIni();
+  entry.total += nominal;
+  entry.orderIds.push(orderId);
+  saveCashlog();
+}
+
+// ============================================================
+// RESTO
+// ============================================================
+function updateRestoAvg(restoId, waktuMenit){
+  const r = restoran.find(x=>x.id===restoId);
+  if (!r) return;
+  const isOutlier = (waktuMenit < 0.5 || waktuMenit > 45);
+  if (!isOutlier){
+    r.avgWait = (r.visits === 0) ? waktuMenit : (EMA_ALPHA*waktuMenit + (1-EMA_ALPHA)*r.avgWait);
+  }
+  r.visits += 1;
+  saveRestoran();
+}
+
+// ============================================================
+// GEOCODING & ROUTING (via browser fetch — perlu koneksi internet HP)
+// ============================================================
+async function geocodeAlamat(alamat){
+  const url = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent(alamat);
+  const res = await fetch(url);
+  const data = await res.json();
+  if (data && data.length > 0){
+    return {lat: parseFloat(data[0].lat), lng: parseFloat(data[0].lon)};
+  }
+  return null;
+}
+async function routeOSRM(lat1,lng1,lat2,lng2){
+  const url = `https://router.project-osrm.org/route/v1/driving/${lng1},${lat1};${lng2},${lat2}?overview=false`;
+  const res = await fetch(url);
+  const data = await res.json();
+  if (data.code === 'Ok' && data.routes && data.routes[0]){
+    return {durasiMenit: data.routes[0].duration/60, jarakKm: data.routes[0].distance/1000};
+  }
+  return null;
+}
+function getCurrentLocation(){
+  return new Promise((resolve,reject)=>{
+    if (!navigator.geolocation){ reject('Geolocation tidak didukung'); return; }
+    navigator.geolocation.getCurrentPosition(
+      pos => resolve({lat: pos.coords.latitude, lng: pos.coords.longitude}),
+      err => reject(err.message),
+      {enableHighAccuracy:true, timeout:8000}
+    );
+  });
+}
+
+// ============================================================
+// MODAL: TAMBAH RESTO
+// ============================================================
+function isiLokasiSaatIniResto(){
+  const st = document.getElementById('rf-geo-status');
+  st.textContent = '📡 Mengambil lokasi...'; st.className='geo-status';
+  getCurrentLocation().then(loc=>{
+    document.getElementById('rf-lat').value = loc.lat.toFixed(6);
+    document.getElementById('rf-lng').value = loc.lng.toFixed(6);
+    st.textContent = '✅ Lokasi terisi otomatis'; st.className='geo-status ok';
+  }).catch(err=>{
+    st.textContent = '⚠️ Gagal ambil lokasi: '+err; st.className='geo-status err';
+  });
+}
+function submitResto(){
+  const nama = document.getElementById('rf-nama').value.trim();
+  const lat = parseFloat(document.getElementById('rf-lat').value);
+  const lng = parseFloat(document.getElementById('rf-lng').value);
+  if (!nama){ showToast('⚠️ Isi nama resto'); return; }
+  if (isNaN(lat) || isNaN(lng)){ showToast('⚠️ Isi koordinat resto (atau pakai tombol lokasi)'); return; }
+  const id = 'r'+Date.now();
+  restoran.push({id, nama, lat, lng, avgWait:0, visits:0});
+  saveRestoran();
+  closeModal('modal-resto');
+  document.getElementById('rf-nama').value='';
+  document.getElementById('rf-lat').value='';
+  document.getElementById('rf-lng').value='';
+  document.getElementById('rf-geo-status').textContent='';
+  renderAll();
+  showToast('✅ Resto tersimpan!');
+}
+function hapusResto(id){
+  if (!confirm('Hapus resto ini? Riwayat order yang terkait tidak akan terhapus.')) return;
+  restoran = restoran.filter(r=>r.id!==id);
+  saveRestoran();
+  renderAll();
+  showToast('🗑 Resto dihapus');
+}
+
+// ============================================================
+// MODAL: ORDER BARU
+// ============================================================
+function pilihMetodeBayar(m){
+  metodeBayarDipilih = m;
+  document.getElementById('of-bayar-nontunai').className = 'toggle-btn'+(m==='nontunai'?' active':'');
+  document.getElementById('of-bayar-tunai').className = 'toggle-btn'+(m==='tunai'?' active':'');
+  document.getElementById('of-nominal-wrap').style.display = m==='tunai' ? 'block':'none';
+}
+function isiDropdownResto(){
+  const sel = document.getElementById('of-resto');
+  if (restoran.length===0){
+    sel.innerHTML = '<option value="">-- Belum ada resto, tambah dulu di tab Resto --</option>';
+  } else {
+    sel.innerHTML = restoran.map(r=>`<option value="${r.id}">${r.nama}</option>`).join('');
+  }
+}
+function cariKoordinatPelanggan(){
+  const alamat = document.getElementById('of-alamat').value.trim();
+  const st = document.getElementById('of-geo-status');
+  if (!alamat){ st.textContent='⚠️ Isi alamat dulu'; st.className='geo-status err'; return; }
+  st.textContent = '🔍 Mencari koordinat...'; st.className='geo-status';
+  geocodeAlamat(alamat).then(res=>{
+    if (res){
+      geoAlamatResult = res;
+      st.textContent = `✅ Ditemukan: ${res.lat.toFixed(5)}, ${res.lng.toFixed(5)}`;
+      st.className = 'geo-status ok';
+    } else {
+      geoAlamatResult = null;
+      st.textContent = '⚠️ Alamat tidak ditemukan, coba lebih spesifik';
+      st.className = 'geo-status err';
+    }
+  }).catch(()=>{
+    geoAlamatResult = null;
+    st.textContent = '⚠️ Gagal mencari koordinat (cek koneksi internet)';
+    st.className = 'geo-status err';
+  });
+}
+async function submitOrder(){
+  const restoId = document.getElementById('of-resto').value;
+  const alamat = document.getElementById('of-alamat').value.trim();
+  const nominal = parseInt(document.getElementById('of-nominal').value)||0;
+
+  if (!restoId){ showToast('⚠️ Pilih resto dulu'); return; }
+  if (!alamat){ showToast('⚠️ Isi alamat pelanggan'); return; }
+  if (metodeBayarDipilih==='tunai' && nominal<=0){ showToast('⚠️ Isi nominal order tunai'); return; }
+  if (orders.some(o=>o.status!=='selesai')){ showToast('⚠️ Selesaikan order aktif dulu sebelum buat order baru'); return; }
+
+  const resto = restoran.find(r=>r.id===restoId);
+  const id = 'o'+Date.now();
+  const order = {
+    id, restoId, restoNama: resto.nama,
+    alamat, latC: geoAlamatResult? geoAlamatResult.lat : null, lngC: geoAlamatResult? geoAlamatResult.lng : null,
+    metodeBayar: metodeBayarDipilih, nominal: metodeBayarDipilih==='tunai'? nominal : 0,
+    tCreated: Date.now(), tTiba:null, tPickup:null, tSelesai:null,
+    waktuTungguAktual:null, waktuTempuhKeResto:null, waktuTempuhKePelanggan:null,
+    status:'menuju_resto'
+  };
+  orders.push(order);
+  saveOrders();
+  closeModal('modal-order');
+  document.getElementById('of-alamat').value='';
+  document.getElementById('of-nominal').value='';
+  geoAlamatResult = null;
+  document.getElementById('of-geo-status').textContent='';
+  pilihMetodeBayar('nontunai');
+  renderAll();
+  showToast('✅ Order dibuat! Cek tab Order.');
+
+  // Estimasi waktu tempuh ke resto (best-effort, tidak menghalangi order tersimpan)
+  try{
+    const loc = await getCurrentLocation();
+    const rute = await routeOSRM(loc.lat, loc.lng, resto.lat, resto.lng);
+    if (rute){
+      order.waktuTempuhKeResto = rute.durasiMenit;
+      saveOrders();
+      renderAll();
+    }
+  }catch(e){ /* diamkan, field tetap tampil "-" */ }
+}
+
+// ============================================================
+// ORDER STEP ACTIONS
+// ============================================================
+function getActiveOrder(){ return orders.find(o=>o.status!=='selesai') || null; }
+
+function stepTibaResto(orderId){
+  const o = orders.find(x=>x.id===orderId); if(!o) return;
+  o.tTiba = Date.now();
+  o.status = 'menunggu';
+  saveOrders();
+  renderAll();
+  startTimerIfNeeded();
+  showToast('📍 Tiba di resto, stopwatch mulai');
+}
+async function stepPickup(orderId){
+  const o = orders.find(x=>x.id===orderId); if(!o) return;
+  o.tPickup = Date.now();
+  o.waktuTungguAktual = (o.tPickup - o.tTiba)/60000;
+  updateRestoAvg(o.restoId, o.waktuTungguAktual);
+  o.status = 'menuju_pelanggan';
+  saveOrders();
+  renderAll();
+  showToast(`📦 Pesanan diambil! Waktu tunggu: ${fmtMenit(o.waktuTungguAktual)}`);
+
+  const resto = restoran.find(r=>r.id===o.restoId);
+  if (resto && o.latC && o.lngC){
+    try{
+      const rute = await routeOSRM(resto.lat, resto.lng, o.latC, o.lngC);
+      if (rute){ o.waktuTempuhKePelanggan = rute.durasiMenit; saveOrders(); renderAll(); }
+    }catch(e){ /* diamkan */ }
+  }
+}
+function stepSelesai(orderId){
+  const o = orders.find(x=>x.id===orderId); if(!o) return;
+  o.tSelesai = Date.now();
+  o.status = 'selesai';
+  saveOrders();
+  if (o.metodeBayar==='tunai' && o.nominal>0){
+    tambahCashHariIni(o.nominal, o.id);
+  }
+  clearInterval(timerInterval); timerInterval=null;
+  renderAll();
+  showToast('✅ Order selesai & tercatat!');
+}
+function batalkanOrder(orderId){
+  if (!confirm('Batalkan order aktif ini? Data akan dihapus.')) return;
+  orders = orders.filter(o=>o.id!==orderId);
+  saveOrders();
+  clearInterval(timerInterval); timerInterval=null;
+  renderAll();
+  showToast('🗑 Order dibatalkan');
+}
+
+// ============================================================
+// TIMER
+// ============================================================
+function startTimerIfNeeded(){
+  const active = getActiveOrder();
+  if (active && active.status==='menunggu' && !timerInterval){
+    timerInterval = setInterval(()=>{
+      const el = document.getElementById('live-timer-val');
+      if (el && active.tTiba){ el.textContent = fmtStopwatch(Date.now()-active.tTiba); }
+    }, 1000);
+  }
+}
+
+// ============================================================
+// RENDER
+// ============================================================
+function renderAll(){
+  renderDashboard();
+  renderOrderPage();
+  renderRestoPage();
+  renderCashPage();
+}
+
+function orderStepUI(o){
+  const steps = ['menuju_resto','menunggu','menuju_pelanggan','selesai'];
+  const labels = ['Menuju Resto','Menunggu Resto','Menuju Pelanggan','Selesai'];
+  const idx = steps.indexOf(o.status);
+  let dotsHtml = '<div class="step-list">';
+  steps.forEach((s,i)=>{
+    dotsHtml += `<div class="step-dot-wrap">${i>0?`<div class="step-line ${i<=idx?'on':''}"></div>`:''}<div class="step-dot ${i<=idx?'on':''}">${i<idx?'✓':i+1}</div><div class="step-cap">${labels[i]}</div></div>`;
+  });
+  dotsHtml += '</div>';
+
+  let actionHtml = '';
+  if (o.status==='menuju_resto'){
+    actionHtml = `<button class="step-btn" onclick="stepTibaResto('${o.id}')">📍 Tiba di Resto</button>`;
+  } else if (o.status==='menunggu'){
+    actionHtml = `<div class="timer-box"><div class="timer-lbl">Waktu Tunggu Berjalan</div><div class="timer-val" id="live-timer-val">00:00</div></div>
+      <button class="step-btn" onclick="stepPickup('${o.id}')">📦 Ambil Pesanan (Pickup)</button>`;
+  } else if (o.status==='menuju_pelanggan'){
+    actionHtml = `<div class="row"><div class="rl">Waktu Tunggu Resto</div><div class="rv g">${fmtMenit(o.waktuTungguAktual)}</div></div>
+      <div class="row"><div class="rl">Estimasi Waktu ke Pelanggan</div><div class="rv">${o.waktuTempuhKePelanggan?fmtMenit(o.waktuTempuhKePelanggan):'menghitung...'}</div></div>
+      <button class="step-btn" onclick="stepSelesai('${o.id}')">✅ Selesai Antar</button>`;
+  }
+
+  return `<div class="card">
+    <div class="card-label">Order Aktif · ${o.restoNama}</div>
+    <div class="card-sub">${o.alamat}</div>
+    <div class="row"><div class="rl">Metode Bayar</div><div class="rv">${o.metodeBayar==='tunai'?'💵 Tunai — '+fmtRp(o.nominal):'💳 Non-Tunai'}</div></div>
+    <div class="row"><div class="rl">Estimasi Waktu ke Resto</div><div class="rv">${o.waktuTempuhKeResto?fmtMenit(o.waktuTempuhKeResto):'menghitung...'}</div></div>
+    ${dotsHtml}
+    ${actionHtml}
+    ${o.status!=='selesai'?`<button class="btn-secondary" onclick="batalkanOrder('${o.id}')">Batalkan Order</button>`:''}
+  </div>`;
+}
+
+function renderDashboard(){
+  const tgl = todayStr();
+  document.getElementById('dash-tanggal').textContent = fmtTanggalLabel(tgl);
+  const orderHariIni = orders.filter(o=> new Date(o.tCreated).toDateString()===new Date().toDateString());
+  document.getElementById('dash-jumlah-order').textContent = orderHariIni.length + ' Order';
+  const cashHariIni = getCashlogHariIni();
+  document.getElementById('dash-cash').textContent = fmtRp(cashHariIni.total);
+
+  const selesai = orders.filter(o=>o.status==='selesai');
+  const avgTunggu = selesai.length? selesai.reduce((s,o)=>s+(o.waktuTungguAktual||0),0)/selesai.length : null;
+  const withTempuh = selesai.filter(o=>o.waktuTempuhKePelanggan);
+  const avgTempuh = withTempuh.length? withTempuh.reduce((s,o)=>s+o.waktuTempuhKePelanggan,0)/withTempuh.length : null;
+  document.getElementById('dash-avg-tunggu').textContent = avgTunggu? fmtMenit(avgTunggu) : '—';
+  document.getElementById('dash-avg-tempuh').textContent = avgTempuh? fmtMenit(avgTempuh) : '—';
+
+  const active = getActiveOrder();
+  document.getElementById('dash-active-order').innerHTML = active
+    ? `<div class="alert info"><div class="ai">🕒</div><div class="at"><strong>${active.restoNama}</strong>Status: ${active.status.replace('_',' ')} — buka tab Order untuk detail.</div></div>`
+    : `<div class="empty-state"><div class="ei">✅</div><div class="et">Tidak ada order aktif saat ini</div></div>`;
+
+  const topResto = restoran.slice().sort((a,b)=>b.visits-a.visits).slice(0,3);
+  document.getElementById('dash-top-resto').innerHTML = topResto.length
+    ? topResto.map(r=>`<div class="row"><div class="rl">${r.nama}</div><div class="rv">${fmtMenit(r.avgWait)} · ${r.visits}x</div></div>`).join('')
+    : `<div class="empty-state"><div class="ei">🍽️</div><div class="et">Belum ada data resto</div></div>`;
+}
+
+function renderOrderPage(){
+  const active = getActiveOrder();
+  document.getElementById('order-active-area').innerHTML = active
+    ? orderStepUI(active)
+    : `<button class="add-payment-btn" onclick="isiDropdownResto();openModal('modal-order')"><span class="plus">＋</span> Order Baru</button>
+       <div class="empty-state"><div class="ei">📭</div><div class="et">Tidak ada order aktif</div></div>`;
+  startTimerIfNeeded();
+
+  const riwayat = orders.filter(o=>o.status==='selesai').slice().reverse().slice(0,15);
+  document.getElementById('order-riwayat-list').innerHTML = riwayat.length
+    ? riwayat.map(o=>`<div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+          <div style="font-family:var(--font-display);font-size:11px;font-weight:700;color:var(--accent)">${o.restoNama}</div>
+          <span class="badge ok">${o.metodeBayar==='tunai'?'TUNAI':'NON-TUNAI'}</span>
+        </div>
+        <div class="row"><div class="rl">Waktu Tunggu Resto</div><div class="rv">${fmtMenit(o.waktuTungguAktual)}</div></div>
+        <div class="row"><div class="rl">Waktu Tempuh ke Pelanggan</div><div class="rv">${fmtMenit(o.waktuTempuhKePelanggan)}</div></div>
+        ${o.metodeBayar==='tunai'?`<div class="row"><div class="rl">Nominal</div><div class="rv g">${fmtRp(o.nominal)}</div></div>`:''}
+      </div>`).join('')
+    : `<div class="empty-state"><div class="ei">📋</div><div class="et">Belum ada riwayat order</div></div>`;
+}
+
+function renderRestoPage(){
+  document.getElementById('resto-list').innerHTML = restoran.length
+    ? restoran.map(r=>`<div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div style="font-family:var(--font-display);font-size:12px;font-weight:700;color:var(--text)">${r.nama}</div>
+          <button class="btn-del-entry" onclick="hapusResto('${r.id}')" title="Hapus">🗑</button>
+        </div>
+        <div class="row"><div class="rl">Rata² Waktu Tunggu</div><div class="rv g">${r.visits>0?fmtMenit(r.avgWait):'Belum ada data'}</div></div>
+        <div class="row"><div class="rl">Jumlah Kunjungan</div><div class="rv">${r.visits}x</div></div>
+      </div>`).join('')
+    : `<div class="empty-state"><div class="ei">🍽️</div><div class="et">Belum ada resto tersimpan</div></div>`;
+}
+
+function renderCashPage(){
+  const hariIni = getCashlogHariIni();
+  document.getElementById('cash-total-hari-ini').textContent = fmtRp(hariIni.total);
+  document.getElementById('cash-jumlah-order-hari-ini').textContent = hariIni.orderIds.length + ' order tunai';
+
+  const orderTunaiHariIni = orders.filter(o=>hariIni.orderIds.includes(o.id));
+  document.getElementById('cash-list-hari-ini').innerHTML = orderTunaiHariIni.length
+    ? orderTunaiHariIni.map(o=>`<div class="row"><div class="rl">${o.restoNama}</div><div class="rv g">${fmtRp(o.nominal)}</div></div>`).join('')
+    : `<div class="empty-state"><div class="ei">💵</div><div class="et">Belum ada order tunai hari ini</div></div>`;
+
+  const riwayatHarian = cashlog.filter(c=>c.tanggal!==hariIni.tanggal).slice().reverse();
+  document.getElementById('cash-riwayat-harian').innerHTML = riwayatHarian.length
+    ? riwayatHarian.map(c=>`<div class="row"><div class="rl">${fmtTanggalLabel(c.tanggal)}</div><div class="rv g">${fmtRp(c.total)} · ${c.orderIds.length}x</div></div>`).join('')
+    : `<div class="empty-state"><div class="ei">📅</div><div class="et">Belum ada riwayat hari sebelumnya</div></div>`;
+}
+
+// ============================================================
+// TOAST
+// ============================================================
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ============================================================
+// MODAL GENERIC
+// ============================================================
+function openModal(id){ document.getElementById(id).classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+document.addEventListener('click', function(e){
+  if (e.target.classList && e.target.classList.contains('modal-overlay')) e.target.classList.remove('open');
+});
+
+// ============================================================
+// THEME
+// ============================================================
+function setTheme(t) {
+  theme = t;
+  document.documentElement.setAttribute('data-theme', t);
+  localStorage.setItem('tp_theme', t);
+  const dark = t === 'dark';
+  const ico = dark ? '🌙' : '☀️';
+  const lbl = dark ? 'DARK' : 'LIGHT';
+  ['theme-icon','theme-icon-app'].forEach(id => { const el=document.getElementById(id); if(el) el.textContent=ico; });
+  ['theme-label','theme-label-app'].forEach(id => { const el=document.getElementById(id); if(el) el.textContent=lbl; });
+}
+function toggleTheme() { setTheme(theme==='dark'?'light':'dark'); }
+
+// ============================================================
+// PIN
+// ============================================================
+let pBuf='', nBuf='', cBuf='';
+function ud(p,n){for(let i=0;i<6;i++){const d=document.getElementById(p+i);if(d)d.className='pin-dot'+(i<n?' filled':'');}}
+function sm(id,t,c){const el=document.getElementById(id);if(!el)return;el.textContent=t;el.className='pin-msg'+(c?' '+c:'');}
+function pi(d){if(pBuf.length>=6)return;pBuf+=d;ud('d',pBuf.length);if(pBuf.length===6)setTimeout(checkPin,200);}
+function pd(){if(!pBuf.length)return;pBuf=pBuf.slice(0,-1);ud('d',pBuf.length);sm('msg-login','Masukkan PIN Anda','');}
+function checkPin(){
+  if(pBuf===savedPin){sm('msg-login','Akses diberikan...','ok');setTimeout(()=>{document.getElementById('screen-pin').classList.remove('active');document.getElementById('screen-app').classList.add('active');renderAll();},600);}
+  else{for(let i=0;i<6;i++){const d=document.getElementById('d'+i);if(d)d.className='pin-dot error';}sm('msg-login','PIN salah! Coba lagi.','error');setTimeout(()=>{pBuf='';ud('d',0);sm('msg-login','Masukkan PIN Anda','');},900);}
+}
+function logout(){clearInterval(timerInterval);timerInterval=null;document.getElementById('screen-app').classList.remove('active');document.getElementById('screen-pin').classList.add('active');pBuf='';ud('d',0);sm('msg-login','Masukkan PIN Anda','');switchTab('masuk');}
+function ni(d){if(nBuf.length>=6)return;nBuf+=d;ud('nd',nBuf.length);if(nBuf.length===6)setTimeout(()=>{document.getElementById('sp1').style.display='none';document.getElementById('sp2').style.display='block';sm('msg-conf','Konfirmasi PIN','');},300);}
+function nd_(){if(!nBuf.length)return;nBuf=nBuf.slice(0,-1);ud('nd',nBuf.length);}
+function ci(d){if(cBuf.length>=6)return;cBuf+=d;ud('cd',cBuf.length);if(cBuf.length===6)setTimeout(checkNewPin,200);}
+function cd_(){if(!cBuf.length)return;cBuf=cBuf.slice(0,-1);ud('cd',cBuf.length);}
+function checkNewPin(){
+  if(nBuf===cBuf){savedPin=nBuf;localStorage.setItem('tp_pin',savedPin);sm('msg-conf','PIN berhasil diubah!','ok');setTimeout(()=>switchTab('masuk'),1200);}
+  else{for(let i=0;i<6;i++){const d=document.getElementById('cd'+i);if(d)d.className='pin-dot error';}sm('msg-conf','PIN tidak cocok!','error');setTimeout(()=>{cBuf='';nBuf='';ud('cd',0);ud('nd',0);document.getElementById('sp2').style.display='none';document.getElementById('sp1').style.display='block';sm('msg-new','Coba lagi','');},900);}
+}
+function switchTab(tab){
+  document.getElementById('tab-masuk').className='pin-tab'+(tab==='masuk'?' active':'');
+  document.getElementById('tab-setpin').className='pin-tab'+(tab==='setpin'?' active':'');
+  document.getElementById('panel-masuk').style.display=tab==='masuk'?'block':'none';
+  document.getElementById('panel-setpin').style.display=tab==='setpin'?'block':'none';
+  nBuf='';cBuf='';ud('nd',0);ud('cd',0);sm('msg-new','PIN baru','');sm('msg-conf','Ulangi PIN','');
+  document.getElementById('sp1').style.display='block';document.getElementById('sp2').style.display='none';
+}
+
+// ============================================================
+// NAV
+// ============================================================
+function showPage(name, btn) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ============================================================
+// INIT
+// ============================================================
+setTheme(theme);
+getCashlogHariIni();
+renderAll();
+</script>
+</body>
+</html>
